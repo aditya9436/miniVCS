@@ -1,0 +1,8 @@
+{
+    "files.associations": {
+        "fstream": "cpp",
+        "utility": "cpp",
+        "xstring": "cpp",
+        "map": "cpp"
+    }
+}
