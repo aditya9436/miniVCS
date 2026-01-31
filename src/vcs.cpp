@@ -229,6 +229,15 @@ void logAllCommits() {
     _findclose(handle);
 }
 
+void showHEAD() {
+    string h = getHEAD();
+    if (h.empty())
+        cout << "HEAD is not set\n";
+    else
+        cout << "HEAD -> " << h << "\n";
+}
+
+
 
 void checkout(const string& id) {
    string parent, msg;
@@ -276,6 +285,9 @@ int main(int argc,char*argv[]){
     else
         logHistory();
 }
+
+else if (c == "head") showHEAD();
+
 
     else if(c=="checkout" && argc>=3) checkout(argv[2]);
     else cout<<"Unknown command\n";
