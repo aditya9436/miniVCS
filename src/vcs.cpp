@@ -203,6 +203,33 @@ void logHistory() {
     }
 }
 
+void logAllCommits() {
+    struct _finddata_t fileinfo;
+    intptr_t handle = _findfirst(".miniVCS/commits/*", &fileinfo);
+
+    if (handle == -1) {
+        cout << "No commits found\n";
+        return;
+    }
+
+    do {
+        string commitID = fileinfo.name;
+        if (commitID == "." || commitID == "..") continue;
+
+        string parent, msg;
+        int fileCount;
+        readCommit(commitID, parent, msg, fileCount);
+
+        cout << "commit " << commitID << "\n";
+        cout << "    message: " << msg << "\n";
+        cout << "    files: " << fileCount << "\n\n";
+
+    } while (_findnext(handle, &fileinfo) == 0);
+
+    _findclose(handle);
+}
+
+
 void checkout(const string& id) {
    string parent, msg;
 int fileCount;
@@ -243,7 +270,13 @@ int main(int argc,char*argv[]){
     }
 }
 
-    else if(c=="log") logHistory();
+    else if (c == "log") {
+    if (argc == 3 && string(argv[2]) == "--all")
+        logAllCommits();
+    else
+        logHistory();
+}
+
     else if(c=="checkout" && argc>=3) checkout(argv[2]);
     else cout<<"Unknown command\n";
 }
